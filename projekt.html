@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt — wynik MES w AR</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #222; }
+  header { padding: 12px 16px; background: #1f3864; color: #fff; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 900px; margin: 0 auto; padding: 12px; }
+  h2 { font-size: 16px; margin: 20px 0 6px; color: #1f3864; }
+  model-viewer { width: 100%; height: 55vh; min-height: 320px; background: #e9ecef; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  td { border: 1px solid #ccd; padding: 5px 8px; vertical-align: top; }
+  td:first-child { width: 38%; color: #555; }
+  .legend { margin-top: 10px; background: #fff; border-radius: 8px; padding: 8px; }
+  .legend img { width: 100%; max-width: 700px; display: block; margin: 0 auto; }
+  .info { font-size: 14px; line-height: 1.45; margin-top: 10px; }
+  .hint { font-size: 13px; color: #555; margin-top: 8px; }
+  .btn { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+         background: #1f3864; color: #fff; border: none; border-radius: 20px; padding: 10px 18px; font-size: 15px; }
+  a { color: #1f3864; }
+</style>
+</head>
+<body>
+<header>
+  <!-- F: tytuł projektu i Twoje imię i nazwisko -->
+  <h1>Wspornik tytanowy — naprężenia von Misesa w AR</h1>
+  <p>Patryk Gorczyca · projekt 06 · Laboratorium rzeczywistości wirtualnej i rozszerzonej</p>
+</header>
+<main>
+
+  <h2>Dane wariantu</h2>
+  <!-- F: przepisz z pliku opis_XX.txt -->
+  <table>
+    <tr><td>Układ (podparcie i obciążenie)</td><td>wspornik utwierdzony w ścianie (x = 0), siła skupiona na wolnym końcu (w dół)</td></tr>
+    <tr><td>Wymiary L × B × H</td><td>140 × 8 × 14 mm</td></tr>
+    <tr><td>Materiał</td><td>tytan Grade 5 (E = 110 000 MPa, ν = 0,34, R<sub>e</sub> ≈ 880 MPa)</td></tr>
+    <tr><td>Obciążenie</td><td>F = 500 N</td></tr>
+  </table>
+
+  <h2>Model 1 — naprężenia w scenie</h2>
+  <!-- F: wpisz numer swojego projektu zamiast XX w ios-src -->
+  <model-viewer
+    src="projekt_scena.glb"
+    ios-src="projekt_06.usdz"
+    alt="Belka z mapą naprężeń von Misesa, utwierdzeniem i obciążeniem"
+    ar
+    ar-modes="scene-viewer quick-look webxr"
+    ar-scale="fixed"
+    camera-controls
+    shadow-intensity="1"
+    exposure="1"
+    camera-orbit="35deg 70deg auto">
+    <button slot="ar-button" class="btn">Zobacz w AR na stole</button>
+  </model-viewer>
+
+  <!-- F: wpisz numer swojego projektu zamiast XX -->
+  <div class="legend"><img src="legenda_06.png" alt="Legenda: skala kolorów naprężeń von Misesa"></div>
+
+  <!-- F: dwa-trzy zdania własnymi słowami -->
+  <div class="info"><b>Przewidywanie:</b> maksimum naprężeń spodziewałem się przy utwierdzeniu (x = 0), na górnej i dolnej powierzchni belki — tam moment gnący M = F·L jest największy. Największe ugięcie — na wolnym końcu.</div>
+  <div class="info"><b>Wynik:</b> maksimum (ok. 278 MPa) jest przy utwierdzeniu, na górnej i dolnej krawędzi belki; największe ugięcie na wolnym końcu. Zgadza się z przewidywaniem.</div>
+
+  <h2>Model 2 — animacja ugięcia (przemieszczenia ×5)</h2>
+  <model-viewer
+    src="projekt_animacja.glb"
+    alt="Animacja ugięcia belki"
+    ar
+    ar-modes="scene-viewer webxr quick-look"
+    ar-scale="fixed"
+    camera-controls
+    autoplay
+    shadow-intensity="1"
+    camera-orbit="0deg 80deg auto">
+    <button slot="ar-button" class="btn">Zobacz w AR na stole</button>
+  </model-viewer>
+
+  <h2>Ocena wytrzymałości</h2>
+  <!-- G: wartości z części G karty -->
+  <table>
+    <tr><td>Największe naprężenie σ<sub>max</sub> (z legendy)</td><td>278 MPa</td></tr>
+    <tr><td>Granica plastyczności R<sub>e</sub> (z opisu)</td><td>880 MPa</td></tr>
+    <tr><td>Współczynnik bezpieczeństwa n = R<sub>e</sub> / σ<sub>max</sub></td><td>880 / 278 ≈ 3,2</td></tr>
+    <tr><td>Prawdziwe największe ugięcie</td><td>2,2 mm (wolny koniec)</td></tr>
+  </table>
+  <div class="info"><b>Wniosek:</b> belka jest bezpieczna — n ≈ 3,2 &gt; 1, materiał pracuje sprężyście. Żeby zwiększyć n: zwiększyć wysokość przekroju H (naprężenie maleje jak 1/H²) albo skrócić belkę / zmniejszyć siłę F.</div>
+
+  <p class="hint">Android: Chrome z „Usługami Google Play dla AR” · iPhone: Safari (AR Quick Look).
+  Białe tło = podgląd 3D — przełącz u góry na AR. · <a href="index.html">Strona z zajęć 1–2</a></p>
+</main>
+</body>
+</html>
